@@ -1,2 +1,0 @@
-* Approximation Pattern
-* Attribute Pattern
