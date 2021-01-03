@@ -1,1 +1,0 @@
-# Talk on different MongoDB schema design patterns
