@@ -30,7 +30,7 @@ For performance reasons, to optimize our search we’d likely need many indexes 
 
 Consider the scenario where we are trying to fetch the release dates for different movies from the movies collection. The documents will likely have similar fields involved across all of the documents: title, director, producer, cast, etc. Let’s say we want to search on the release date. A challenge that we face when doing so, is which release date? Movies are often released on different dates in different countries.
 
-```json
+```
 {
     title: "Star Wars",
     director: "George Lucas",
@@ -45,7 +45,7 @@ Consider the scenario where we are trying to fetch the release dates for differe
 
 A search for a release date will require looking across many fields at once. In order to quickly do searches for release dates, we’d need several indexes on our movies collection:
 
-```json
+```
 {release_US: 1}
 {release_France: 1}
 {release_Italy: 1}
@@ -53,7 +53,7 @@ A search for a release date will require looking across many fields at once. In 
 
 By using the Attribute Pattern, we can move this subset of information into an array and reduce the indexing needs. We turn this information into an array of key-value pairs:
 
-```json
+```
 {
     title: "Star Wars",
     director: "George Lucas",
@@ -83,7 +83,7 @@ By using the Attribute Pattern, we can move this subset of information into an a
 
 By using the Attribute Pattern we can add organization to our documents for common characteristics and account for rare/unpredictable fields. For example, a movie released in a new or small festival. Further, moving to a key/value convention allows for the use of non-deterministic naming and the easy addition of qualifiers. For example, if our data collection was on bottles of water, our attributes might look something like:
 
-```json
+```
 "specs": [
     { k: "volume", v: "500", u: "ml" },
     { k: "volume", v: "12", u: "ounces" }
@@ -92,6 +92,6 @@ By using the Attribute Pattern we can add organization to our documents for comm
 
 Here we break the information out into keys and values, “k” and “v”, and add in a third field, “u” which allows for the units of measure to be stored separately.
 
-```json
+```
 {"specks.k": 1, "specs.v": 1, "specs.u": 1}
 ```
